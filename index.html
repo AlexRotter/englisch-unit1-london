@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Englisch Unit 1 – London</title>
+<title>Englisch Unit 1 & 2 – London</title>
 <meta name="description" content="Englisch-Vokabeln üben: Karteikarten, Quiz, Schreiben, Fehlerliste und Probe – offline nutzbar.">
 <meta name="theme-color" content="#c8102e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Unit 1">
 <style>
 :root{--bg:#f4f2ff;--card:#fff;--ink:#1f1b3a;--muted:#6b6789;--line:#e2def5;--acc:#5b4bdb;--acc-d:#4434b8;--ok:#1f9d55;--ok-bg:#e3f6ea;--bad:#d63b3b;--bad-bg:#fde8e8;--mid:#b7791f;--mid-bg:#fff5df;--y:#ffd166}
+:root{--bg:#fff3f3;--acc:#c8102e;--acc-d:#930b21;--line:#f1dcdc}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
 #app{max-width:560px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}
@@ -73,16 +74,46 @@ h1{font-size:1.3rem;margin:0}h2{font-size:1rem;margin:14px 0 8px}
 .li summary{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:10px 12px;list-style:none;cursor:pointer;font-size:.92rem}.li summary::-webkit-details-marker{display:none}
 .li .en{font-weight:700;color:var(--acc)}.li .de{color:var(--ink)}.li .ex{margin:0 12px 6px}.li p{margin:4px 12px 10px;font-size:.85rem;color:var(--muted)}
 @media (max-width:360px){.word{font-size:1.45rem}.modes{gap:8px}}
-:root{--bg:#fff3f3;--acc:#c8102e;--acc-d:#930b21;--line:#f1dcdc}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);box-shadow:0 -4px 14px #0000001f;padding:8px 16px calc(10px + env(safe-area-inset-bottom));max-height:62vh;overflow:auto}
+.dock>*{max-width:528px;margin-left:auto;margin-right:auto}
+.dock:empty{display:none}
+.dock .actions{margin:6px auto}.dock .fb{margin-top:4px}.dock .hint{margin:6px auto}
+.tapnext{text-align:center;color:var(--muted);font-size:.8rem;margin:2px auto 0}
+.gq{font-size:1.3rem;font-weight:700;line-height:1.4;word-break:break-word}.gq.small{font-size:1rem;font-weight:400;color:var(--muted)}
+.gap2{display:inline-block;min-width:3em;border-bottom:3px solid var(--acc);color:transparent}
+.gch{color:var(--muted);font-size:.8rem;margin:8px 0 0}
+.oline{min-height:58px;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips2 .chip,.oline .chip{font-size:1.05rem;padding:9px 13px}.chip.used{opacity:.25}
+.punct{font-size:1.3rem;font-weight:800;color:var(--muted);padding:0 4px}
+.opt.sel{border-color:var(--acc);background:#fde8ea}
+.modes .wide{grid-column:1/-1}.modes.one{grid-template-columns:1fr}
+.glist{display:grid;gap:10px;margin-top:6px}
+.gitem{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 1px 4px #0000000d}
+.gtop{display:flex;justify-content:space-between;gap:8px}.gtop span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.gitem .actions{margin:8px 0 0}
+.sheet{background:var(--card);border-radius:18px;padding:14px 16px;line-height:1.5;margin-top:6px}
+.sheet table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.sheet td,.sheet th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.sheet th{color:var(--muted);font-size:.78rem}
+.sheet h3{font-size:1rem;margin:14px 0 6px;color:var(--acc)}
+.merk{background:#fff5df;border-radius:12px;padding:8px 10px;margin:8px 0}
+.plus{background:#e8f4ff;border-radius:12px;padding:8px 10px;margin:8px 0}
+.fix{background:#fde8e8;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+.sx{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;margin:6px 0}.sx .xd{color:var(--muted);font-style:italic;width:100%;font-size:.9rem}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const APP = {title:"Englisch-Trainer", sub:"Unit 1 · London", key:"englisch-unit1-london-v1"};
-const SECTIONS = ["Intro","Zahlen bis 1000","Topic 1","Topic 2","Topic 3","Topic 4","Sights","Text"];
+const APP = {title:"Englisch-Trainer", sub:"Unit 2 · Life in London", key:"englisch-unit1-london-v1"};
+const SECTIONS = ["U1 Intro", "U1 Zahlen bis 1000", "U1 Topic 1", "U1 Topic 2", "U1 Topic 3", "U1 Topic 4", "U1 Sights", "U1 Text", "U2 Intro", "U2 Topic 1", "U2 Topic 2", "U2 Topic 3: Kleidung", "U2 Song: I love your style", "U2 Text & Gefühle", "U2 Film & Reading", "U2 Kleidung kaufen", "U2 Freizeit"];
+// Unit 1 kommt nur noch vereinzelt dran (geringes Gewicht, nicht in der Probe)
+const OLD = [1,2,3,4,5,6,7,8];
 // [Abschnitt, Englisch, Deutsch, Beispiel EN, Beispiel DE, Extras]
 // Extras: a = weitere englische Antworten, da = deutsche Antworten, t = Tipp, cap = Großschreibung Pflicht, f = verlangte Formen
+
 const RAW = [
 [1,"blog","Blog, Internettagebuch","My sister writes a blog about horses.","Meine Schwester schreibt einen Blog über Pferde."],
 [1,"so","so","The tower is so high!","Der Turm ist so hoch!"],
@@ -187,6 +218,181 @@ const RAW = [
 [8,"roof","Dach","There is a cat on the roof.","Da ist eine Katze auf dem Dach."],
 [8,"daughter","Tochter","The king has got one daughter.","Der König hat eine Tochter.",{t:"Achtung: daughter – das gh spricht man nicht."}],
 [8,"king","König","The king lives in a castle.","Der König wohnt in einem Schloss."],
+// ===== Unit 2 · Life in London =====
+[9,"far","weit","The station isn't far from here.","Der Bahnhof ist nicht weit von hier.",{t:"far ↔ near"}],
+[9,"to worry","sich Sorgen machen","Don't worry, I'll help you.","Mach dir keine Sorgen, ich helfe dir.",{da:["sich sorgen machen","sorgen machen","sich sorgen"]}],
+[9,"to get lost","sich verirren","We got lost in the big park.","Wir haben uns in dem großen Park verirrt.",{da:["sich verirren","verirren","sich verlaufen","verlaufen"]}],
+[9,"spicy","würzig, pikant","This curry is very spicy.","Dieses Curry ist sehr scharf gewürzt.",{da:["wuerzig","pikant","scharf"]}],
+[9,"sauce","Soße","Can I have some tomato sauce, please?","Kann ich bitte etwas Tomatensoße haben?",{da:["sosse","sauce"],t:"Aussprache: wie „sohs“"}],
+[9,"rich","reich","The man in the big house is very rich.","Der Mann in dem großen Haus ist sehr reich.",{t:"rich ↔ poor"}],
+[9,"homeless","obdachlos","The homeless man sells magazines at the station.","Der obdachlose Mann verkauft Zeitschriften am Bahnhof.",{t:"homeless → home"}],
+[9,"to sell, sold, sold","verkaufen","My brother sold his old bike.","Mein Bruder hat sein altes Fahrrad verkauft.",{f:"alle 3 Formen",t:"to sell ↔ to buy"}],
+[9,"tourist","Tourist(in)","The tourists take photos of the tower.","Die Touristen machen Fotos von dem Turm."],
+[9,"friendly","freundlich, nett","Our new neighbours are very friendly.","Unsere neuen Nachbarn sind sehr freundlich.",{t:"friendly ↔ unfriendly · friendly → friend"}],
+[9,"seller","Verkäufer(in)","The seller has got cheap T-shirts.","Der Verkäufer hat billige T-Shirts.",{t:"seller → to sell"}],
+[9,"maybe","vielleicht","Maybe we can go to the cinema tomorrow.","Vielleicht können wir morgen ins Kino gehen."],
+[9,"even","sogar, noch","My dog is big, but your dog is even bigger.","Mein Hund ist groß, aber dein Hund ist sogar noch größer.",{da:["sogar","noch"]}],
+[9,"price","Preis","The price of the jacket is £30.","Der Preis der Jacke ist 30 Pfund."],
+[9,"musician","Musiker(in)","The musician plays the guitar in the street.","Der Musiker spielt auf der Straße Gitarre.",{t:"musician → music"}],
+[9,"Would you like (to) ...?","Möchtest du ...?","Would you like to play football with us?","Möchtest du mit uns Fußball spielen?",{da:["moechtest du","moechten sie","moechtet ihr"]}],
+[9,"to clap","klatschen","The people clap after the song.","Die Leute klatschen nach dem Lied."],
+[9,"to wait (for)","warten (auf)","I'm waiting for my sister.","Ich warte auf meine Schwester."],
+[9,"shopping centre","Einkaufszentrum","Let's meet at the shopping centre.","Lass uns im Einkaufszentrum treffen.",{t:"Britisch: centre (-re am Ende!)"}],
+[10,"skating","Inlineskaten, Schlittschuhlaufen","We go skating every Saturday.","Wir gehen jeden Samstag Inlineskaten.",{da:["inlineskaten","schlittschuhlaufen","skaten","eislaufen"]}],
+[10,"a bit","ein bisschen, ein wenig","I'm a bit tired today.","Ich bin heute ein bisschen müde."],
+[10,"to fall (over)","fallen, hinfallen, umfallen","Be careful, don't fall over!","Pass auf, fall nicht hin!"],
+[10,"Science","Wissenschaft, Naturwissenschaft","Science is my favourite subject.","Naturwissenschaft ist mein Lieblingsfach.",{t:"Als Schulfach großgeschrieben."}],
+[10,"robot","Roboter, Automat","The robot can clean the floor.","Der Roboter kann den Boden putzen."],
+[10,"fast","schnell","My cousin can swim very fast.","Mein Cousin kann sehr schnell schwimmen."],
+[10,"to be interested (in)","sich interessieren (für), interessiert sein (an)","I'm interested in robots.","Ich interessiere mich für Roboter.",{da:["sich interessieren fuer","sich interessieren","interessiert sein an","interessiert sein"]}],
+[10,"count me in","ich bin dabei","We're going swimming. – Count me in!","Wir gehen schwimmen. – Ich bin dabei!",{da:["ich bin dabei","bin dabei"]}],
+[10,"each other","einander, sich, sich gegenseitig","The two friends help each other.","Die zwei Freunde helfen einander.",{da:["einander","sich gegenseitig","gegenseitig","sich"]}],
+[10,"to smile","lächeln","Smile for the photo, please!","Lächle bitte für das Foto!"],
+[10,"to agree","einer Meinung sein, zustimmen","I agree, the film was great.","Ich stimme zu, der Film war toll.",{da:["zustimmen","einer meinung sein","einverstanden sein"]}],
+[10,"to disagree","anderer Meinung sein, nicht einverstanden sein","Sorry, I disagree with you.","Tut mir leid, ich bin anderer Meinung als du.",{t:"to disagree ↔ to agree"}],
+[11,"player","Spieler(in)","He is the best player in our team.","Er ist der beste Spieler in unserer Mannschaft.",{t:"player → to play"}],
+[11,"rude","unhöflich, unverschämt","Don't be rude to your teacher!","Sei nicht unhöflich zu deinem Lehrer!",{t:"rude ↔ polite"}],
+[11,"luck","Glück","Good luck with your test!","Viel Glück bei deiner Probe!",{t:"Good luck! = Viel Glück!"}],
+[11,"to pay, paid, paid","bezahlen","My dad paid for the pizza.","Mein Papa hat die Pizza bezahlt.",{f:"alle 3 Formen",t:"pay – paid – paid (nicht „payed“!)"}],
+[11,"rent","Miete","The rent for the flat is very high.","Die Miete für die Wohnung ist sehr hoch."],
+[11,"beginning","Anfang, Beginn","The beginning of the film was boring.","Der Anfang des Films war langweilig.",{t:"beginning ↔ end"}],
+[11,"note","Geldschein","He paid with a ten-pound note.","Er hat mit einem Zehn-Pfund-Schein bezahlt.",{da:["geldschein","schein","banknote"]}],
+[11,"to keep, kept, kept","behalten, aufbewahren, belassen, halten","You can keep the book.","Du kannst das Buch behalten.",{f:"alle 3 Formen",t:"Keep the change. = Stimmt so."}],
+[11,"extra","zusätzlich, Zusatz-","I need an extra blanket.","Ich brauche eine zusätzliche Decke.",{da:["zusaetzlich","zusatz","extra"]}],
+[11,"alphabet","Alphabet","The alphabet has got 26 letters.","Das Alphabet hat 26 Buchstaben."],
+[12,"to look for","suchen nach","I'm looking for my keys.","Ich suche nach meinen Schlüsseln.",{da:["suchen nach","suchen"]}],
+[12,"bargain","Schnäppchen","This jacket was only £10. What a bargain!","Diese Jacke hat nur 10 Pfund gekostet. Was für ein Schnäppchen!"],
+[12,"pretty","hübsch","Your sister has got a pretty dress.","Deine Schwester hat ein hübsches Kleid."],
+[12,"size","Größe","What size are your shoes?","Welche Größe haben deine Schuhe?"],
+[12,"flower","Blume","She gave her mum a flower.","Sie hat ihrer Mama eine Blume geschenkt."],
+[12,"short","kurz","My hair is short.","Meine Haare sind kurz.",{t:"short ↔ long"}],
+[12,"long","lang","The river is very long.","Der Fluss ist sehr lang."],
+[12,"also","auch","I play football and I also play tennis.","Ich spiele Fußball und ich spiele auch Tennis.",{t:"also steht meist vor dem Verb, too am Satzende."}],
+[12,"skirt","Rock","She is wearing a red skirt.","Sie trägt einen roten Rock."],
+[12,"sure","sicher","Are you sure? – Yes, I'm sure.","Bist du sicher? – Ja, ich bin sicher."],
+[12,"perfect","perfekt, vollkommen","The weather is perfect for the beach.","Das Wetter ist perfekt für den Strand."],
+[12,"to look good on sb","jmdm. gut stehen","That cap looks good on you.","Die Kappe steht dir gut.",{a:["to look good on somebody","to look good on"],da:["jemandem gut stehen","jmdm gut stehen","gut stehen"]}],
+[12,"to try on","anprobieren","Can I try on these jeans, please?","Kann ich bitte diese Jeans anprobieren?"],
+[12,"fashionable","modisch, elegant","Her new shoes are very fashionable.","Ihre neuen Schuhe sind sehr modisch.",{t:"fashionable ↔ unfashionable"}],
+[12,"unfashionable","unmodisch","That old coat is unfashionable.","Der alte Mantel ist unmodisch."],
+[12,"to cost, cost, cost","kosten","How much does the scarf cost?","Wie viel kostet der Schal?",{f:"alle 3 Formen",t:"cost – cost – cost (alle Formen gleich!)"}],
+[12,"comfortable","angenehm, bequem","My trainers are very comfortable.","Meine Turnschuhe sind sehr bequem.",{t:"comfortable ↔ uncomfortable"}],
+[12,"uncomfortable","unbequem, unangenehm","These shoes are too small and uncomfortable.","Diese Schuhe sind zu klein und unbequem."],
+[12,"loose","locker, lose","The trousers are too loose.","Die Hose ist zu locker.",{t:"loose ↔ tight · Achtung: loose (locker) ≠ to lose (verlieren)"}],
+[12,"tight","eng, fest","The T-shirt is too tight for me.","Das T-Shirt ist mir zu eng.",{t:"tight ↔ loose"}],
+[12,"small","klein","The dog is very small.","Der Hund ist sehr klein."],
+[12,"big","groß","They live in a big house.","Sie wohnen in einem großen Haus."],
+[12,"boring","langweilig","The book was boring.","Das Buch war langweilig.",{t:"boring ↔ exciting"}],
+[12,"old","alt","My grandpa's car is very old.","Das Auto meines Opas ist sehr alt."],
+[12,"new","neu","I've got a new phone.","Ich habe ein neues Handy."],
+[13,"style","Stil","I like your style!","Mir gefällt dein Stil!"],
+[13,"no matter","egal, ganz gleich","No matter what you wear, you look great.","Egal, was du anziehst, du siehst toll aus.",{da:["egal","ganz gleich"]}],
+[13,"what the price is","was der Preis ist","It's not important what the price is.","Es ist nicht wichtig, was der Preis ist."],
+[13,"no one would ever guess","niemand würde es erraten","It's cheap, but no one would ever guess.","Es ist billig, aber niemand würde es erraten.",{da:["niemand wuerde es erraten","niemand wuerde es je erraten"]}],
+[13,"tank top","ärmelloses T-Shirt","It's hot, so I'm wearing a tank top.","Es ist heiß, deshalb trage ich ein ärmelloses T-Shirt.",{da:["aermelloses t shirt","aermelloses shirt","top"]}],
+[13,"what the brand is","was die Marke ist","I don't care what the brand is.","Mir ist egal, was die Marke ist."],
+[13,"what the logo means","was das Logo bedeutet","Do you know what the logo means?","Weißt du, was das Logo bedeutet?"],
+[13,"you look just great in everything you wear","du siehst gut aus, egal was du anziehst","Don't worry – you look just great in everything you wear.","Keine Sorge – du siehst gut aus, egal was du anziehst.",{da:["du siehst gut aus egal was du anziehst","du siehst in allem gut aus"]}],
+[13,"if you choose this suit","wenn du diesen Anzug aussuchst","If you choose this suit, you will look smart.","Wenn du diesen Anzug aussuchst, siehst du schick aus.",{t:"suit = Anzug"}],
+[13,"to pick","wählen","Pick a colour you like.","Wähle eine Farbe, die dir gefällt.",{da:["waehlen","aussuchen","auswaehlen"]}],
+[13,"if you spend a little more, or a little less","ob du ein bisschen mehr oder ein bisschen weniger ausgibst","It doesn't matter if you spend a little more, or a little less.","Es ist egal, ob du ein bisschen mehr oder ein bisschen weniger ausgibst.",{t:"to spend money = Geld ausgeben"}],
+[13,"it's just important to feel good","es ist nur wichtig, sich wohl zu fühlen","Clothes don't have to be expensive – it's just important to feel good.","Kleidung muss nicht teuer sein – es ist nur wichtig, sich wohl zu fühlen."],
+[13,"it's not that high fashion thing","es geht nicht darum, topmodisch zu sein","For me it's not that high fashion thing.","Für mich geht es nicht darum, topmodisch zu sein."],
+[13,"bling","bling (schöne, teure Sachen)","She loves bling like rings and necklaces.","Sie liebt Bling wie Ringe und Ketten.",{da:["bling","schoene teure sachen","schmuck"]}],
+[13,"you do your own thing","du machst dein eigenes Ding","You don't follow others – you do your own thing.","Du machst nicht, was andere machen – du machst dein eigenes Ding."],
+[13,"in the spotlight","im Rampenlicht","The singer stands in the spotlight.","Die Sängerin steht im Rampenlicht."],
+[13,"everywhere you go","überall wo du hingehst","People smile at you everywhere you go.","Die Leute lächeln dich an, überall wo du hingehst.",{da:["ueberall wo du hingehst","ueberall wo du hingehst"]}],
+[14,"surprise","Überraschung","I've got a surprise for my mum.","Ich habe eine Überraschung für meine Mama.",{t:"surprise → to surprise → surprised"}],
+[14,"tonight","heute Abend, heute Nacht","There's a good film on TV tonight.","Heute Abend kommt ein guter Film im Fernsehen."],
+[14,"to roll","rollen","The ball rolls under the car.","Der Ball rollt unter das Auto.",{t:"to roll your eyes = mit den Augen rollen"}],
+[14,"singer","Sänger(in)","My favourite singer is from London.","Meine Lieblingssängerin kommt aus London.",{t:"singer → to sing"}],
+[14,"to believe","glauben","I don't believe it!","Ich glaube es nicht!"],
+[14,"chance","Chance, Gelegenheit, Möglichkeit","This is your chance to win the game.","Das ist deine Chance, das Spiel zu gewinnen."],
+[14,"real","echt, richtig, wirklich","Is that a real diamond?","Ist das ein echter Diamant?"],
+[14,"to hurry (up)","sich beeilen","Hurry up, the bus is coming!","Beeil dich, der Bus kommt!",{da:["sich beeilen","beeilen"]}],
+[14,"to forget, forgot, forgotten","vergessen","I forgot my sports bag at home.","Ich habe meine Sporttasche zu Hause vergessen.",{f:"alle 3 Formen",t:"to forget ↔ to remember"}],
+[14,"ordinary","gewöhnlich, normal","It was an ordinary day at school.","Es war ein gewöhnlicher Tag in der Schule.",{t:"ordinary ↔ special"}],
+[14,"down","herunter, hinunter","The cat jumped down from the wall.","Die Katze ist von der Mauer heruntergesprungen."],
+[14,"foot, feet","Fuß, Füße","One foot, two feet.","Ein Fuß, zwei Füße.",{f:"Einzahl und Mehrzahl",t:"Unregelmäßige Mehrzahl: foot – feet"}],
+[14,"slipper","Pantoffel, Hausschuh","I wear slippers in the house.","Ich trage im Haus Hausschuhe.",{da:["pantoffel","hausschuh","schuh"]}],
+[14,"album","Album","The band has got a new album.","Die Band hat ein neues Album."],
+[14,"to stand, stood, stood","stehen","We stood in front of the shop.","Wir standen vor dem Laden.",{f:"alle 3 Formen"}],
+[14,"dry","trocken","My towel is dry now.","Mein Handtuch ist jetzt trocken.",{t:"dry ↔ wet"}],
+[14,"to push","schubsen, drängeln, drücken, schieben","Please don't push in the queue!","Bitte nicht drängeln in der Schlange!"],
+[14,"embarrassed","verlegen","He was embarrassed because he fell over.","Er war verlegen, weil er hingefallen ist.",{da:["verlegen","peinlich beruehrt"]}],
+[14,"husband","Ehemann","My aunt's husband is my uncle.","Der Ehemann meiner Tante ist mein Onkel."],
+[14,"envelope","Umschlag, Briefumschlag","Put the letter in the envelope.","Steck den Brief in den Umschlag."],
+[14,"both","beide","I like both colours.","Mir gefallen beide Farben."],
+[14,"news","Neuigkeit(en), Nachricht(en)","I've got some great news for you!","Ich habe tolle Neuigkeiten für dich!",{t:"news ist immer Einzahl: The news is good."}],
+[14,"nervous","nervös, aufgeregt","I'm always nervous before a test.","Vor einer Probe bin ich immer nervös.",{t:"Achtung Aussprache: [ˈnɜːvəs]"}],
+[14,"stupid","dumm, blöd","That was a stupid idea.","Das war eine blöde Idee."],
+[14,"happy","glücklich","I'm happy because it's my birthday.","Ich bin glücklich, weil ich Geburtstag habe."],
+[14,"sad","traurig","She is sad because her cat is ill.","Sie ist traurig, weil ihre Katze krank ist."],
+[14,"angry","wütend, zornig, verärgert, böse","Mum is angry because my room is messy.","Mama ist wütend, weil mein Zimmer unordentlich ist."],
+[14,"glad","froh","I'm glad you are here.","Ich bin froh, dass du hier bist."],
+[14,"excited","aufgeregt, begeistert","The children are excited about the trip.","Die Kinder sind aufgeregt wegen des Ausflugs.",{t:"excited (Gefühl) ↔ exciting (Sache: spannend)"}],
+[15,"letterbox","Briefkasten","The postman puts the letters in the letterbox.","Der Briefträger steckt die Briefe in den Briefkasten."],
+[15,"phone box","Telefonzelle","London has got red phone boxes.","London hat rote Telefonzellen."],
+[15,"popcorn","Popcorn","We eat popcorn at the cinema.","Wir essen im Kino Popcorn."],
+[15,"post office","Postamt","I need stamps from the post office.","Ich brauche Briefmarken vom Postamt.",{da:["postamt","post","postfiliale"]}],
+[15,"to be about","gehen um, handeln von","The film is about a lost dog.","Der Film handelt von einem verlorenen Hund.",{da:["gehen um","handeln von","es geht um"]}],
+[15,"into","in, hinein","The cat runs into the garden.","Die Katze rennt in den Garten.",{da:["in","hinein","in hinein"]}],
+[15,"to make friends","Freundschaften schließen","It's easy to make friends at a new school.","An einer neuen Schule ist es leicht, Freundschaften zu schließen.",{da:["freundschaften schliessen","freunde finden"]}],
+[15,"better","besser","My English is better now.","Mein Englisch ist jetzt besser.",{t:"good – better – best"}],
+[15,"exciting","spannend, aufregend","The football match was very exciting.","Das Fußballspiel war sehr spannend.",{t:"exciting (Sache) → excited (Gefühl)"}],
+[15,"in the end","schließlich, zum Schluss","In the end we found the way home.","Zum Schluss haben wir den Weg nach Hause gefunden.",{da:["schliesslich","zum schluss","am ende"]}],
+[15,"to change","ändern, verändern","Can we change the plan?","Können wir den Plan ändern?",{t:"Achtung: change (Nomen) = Wechselgeld"}],
+[15,"to behave","sich benehmen, sich verhalten","Please behave at grandma's house!","Bitte benimm dich bei Oma!",{da:["sich benehmen","benehmen","sich verhalten","verhalten"],t:"Behave yourself! = Benimm dich!"}],
+[15,"leg","Bein","I hurt my leg at football.","Ich habe mir beim Fußball das Bein verletzt."],
+[16,"T-shirt","T-Shirt","I need a new T-shirt for sports.","Ich brauche ein neues T-Shirt für Sport."],
+[16,"sweatshirt / hoody","Sweatshirt, Kapuzenpullover","My hoody is warm and comfortable.","Mein Kapuzenpullover ist warm und bequem.",{a:["hoodie"],da:["sweatshirt","kapuzenpullover","kapuzenpulli","hoodie"]}],
+[16,"scarf","Schal","Wear a scarf, it's cold!","Zieh einen Schal an, es ist kalt!",{t:"Mehrzahl: scarves"}],
+[16,"hat / baseball cap","Hut, Mütze / Baseballkappe","He always wears a baseball cap.","Er trägt immer eine Baseballkappe.",{da:["hut","muetze","baseballkappe","kappe","basecap"]}],
+[16,"pullover / cardigan","Pullover / Strickjacke","Grandma made me a pullover.","Oma hat mir einen Pullover gemacht.",{da:["pullover","pulli","strickjacke"]}],
+[16,"jacket","Jacke","Take your jacket, it's windy.","Nimm deine Jacke, es ist windig."],
+[16,"shirt","Hemd","Dad wears a white shirt at work.","Papa trägt bei der Arbeit ein weißes Hemd."],
+[16,"top","Top, Oberteil","She bought a new top.","Sie hat ein neues Oberteil gekauft.",{da:["top","oberteil","spitze"],t:"Achtung: top heißt auch „Spitze“ (Unit 1) – bei Kleidung ist es ein Oberteil."}],
+[16,"blouse","Bluse","The teacher wears a blue blouse.","Die Lehrerin trägt eine blaue Bluse."],
+[16,"trousers","Hose","My trousers are too long.","Meine Hose ist zu lang.",{t:"trousers ist immer Mehrzahl: The trousers are …"}],
+[16,"tie","Krawatte","Grandpa wears a tie on Sundays.","Opa trägt sonntags eine Krawatte."],
+[16,"shorts","kurze Hose, Shorts","In summer I wear shorts.","Im Sommer trage ich kurze Hosen.",{da:["kurze hose","shorts"]}],
+[16,"dress","Kleid","Her dress is pink.","Ihr Kleid ist pink."],
+[16,"coat","Mantel","It's cold – put on your coat.","Es ist kalt – zieh deinen Mantel an."],
+[16,"shoes","Schuhe","These shoes are too tight.","Diese Schuhe sind zu eng."],
+[16,"socks","Socken","I can't find my socks.","Ich finde meine Socken nicht."],
+[16,"striped","gestreift","I like the striped T-shirt.","Mir gefällt das gestreifte T-Shirt."],
+[16,"spotted","gepunktet","She has got a spotted umbrella.","Sie hat einen gepunkteten Regenschirm."],
+[16,"checked","kariert","He's wearing a checked shirt.","Er trägt ein kariertes Hemd."],
+[16,"colourful","bunt","Her scarf is very colourful.","Ihr Schal ist sehr bunt.",{t:"Britisch: colour mit u!"}],
+[16,"I'd like to buy this ..., please.","Ich möchte bitte dieses ... kaufen.","I'd like to buy this cap, please.","Ich möchte bitte diese Kappe kaufen.",{da:["ich moechte bitte das kaufen","ich moechte das bitte kaufen","ich moechte bitte dieses kaufen","ich moechte dieses bitte kaufen"]}],
+[16,"Have you got this in a different size?","Haben Sie das in einer anderen Größe?","Have you got this in a different size? It's too small.","Haben Sie das in einer anderen Größe? Es ist zu klein.",{da:["haben sie das in einer anderen groesse","hast du das in einer anderen groesse"]}],
+[16,"Have you got this in another colour?","Haben Sie das in einer anderen Farbe?","Have you got this in another colour? I don't like green.","Haben Sie das in einer anderen Farbe? Ich mag kein Grün.",{da:["haben sie das in einer anderen farbe","hast du das in einer anderen farbe"]}],
+[16,"How much is this ...?","Wie viel kostet dieses ...?","How much is this jacket?","Wie viel kostet diese Jacke?",{da:["wie viel kostet das","wie viel kostet dieses","was kostet das"]}],
+[16,"I'll go and see if we've got it.","Ich schaue mal nach, ob wir es haben.","Size M? I'll go and see if we've got it.","Größe M? Ich schaue mal nach, ob wir es haben.",{da:["ich schaue nach ob wir es haben","ich schaue mal nach ob wir es haben","ich sehe nach ob wir es haben"]}],
+[16,"receipt","Kassenbon, Quittung","Here's your receipt.","Hier ist Ihr Kassenbon.",{da:["kassenbon","quittung","bon"],t:"Aussprache: das p spricht man nicht [rɪˈsiːt]"}],
+[16,"Would you like a bag?","Möchten Sie eine Tüte?","Would you like a bag? – No, thank you.","Möchten Sie eine Tüte? – Nein, danke.",{da:["moechten sie eine tuete","moechtest du eine tuete","moechten sie eine tasche"]}],
+[17,"play volleyball","Volleyball spielen","We play volleyball on the beach.","Wir spielen am Strand Volleyball."],
+[17,"play chess","Schach spielen","My grandpa and I play chess.","Mein Opa und ich spielen Schach."],
+[17,"play the saxophone","Saxophon spielen","My uncle plays the saxophone in a band.","Mein Onkel spielt Saxophon in einer Band.",{da:["saxophon spielen","saxofon spielen"],t:"Bei Instrumenten: play the …"}],
+[17,"play computer games","Computerspiele spielen","I play computer games at the weekend.","Am Wochenende spiele ich Computerspiele."],
+[17,"play handball","Handball spielen","Our class plays handball in PE.","Unsere Klasse spielt im Sport Handball."],
+[17,"play basketball","Basketball spielen","They play basketball after school.","Sie spielen nach der Schule Basketball."],
+[17,"watch TV","fernsehen","We watch TV in the evening.","Wir schauen abends fern.",{da:["fernsehen","fern sehen","tv schauen","fernsehen schauen"]}],
+[17,"watch a film","einen Film anschauen","Let's watch a film tonight!","Lass uns heute Abend einen Film anschauen!",{da:["einen film anschauen","einen film schauen","einen film ansehen","film schauen"]}],
+[17,"go swimming","schwimmen gehen","We go swimming in the lake.","Wir gehen im See schwimmen."],
+[17,"go skating","Inlineskaten gehen, Schlittschuhlaufen gehen","In winter we go skating.","Im Winter gehen wir Schlittschuh laufen.",{da:["inlineskaten gehen","schlittschuhlaufen gehen","skaten gehen","eislaufen gehen"]}],
+[17,"go skateboarding","Skateboard fahren gehen","My brother goes skateboarding in the park.","Mein Bruder geht im Park Skateboard fahren.",{da:["skateboard fahren gehen","skateboard fahren","skaten gehen"]}],
+[17,"go to the cinema","ins Kino gehen","On Friday we go to the cinema.","Am Freitag gehen wir ins Kino."],
+[17,"go dancing","tanzen gehen","My sister goes dancing every week.","Meine Schwester geht jede Woche tanzen."],
+[17,"go to a concert","auf ein Konzert gehen","We go to a concert in London.","Wir gehen in London auf ein Konzert.",{da:["auf ein konzert gehen","zu einem konzert gehen","ins konzert gehen"]}],
+[17,"go shopping","einkaufen gehen","Let's go shopping on Saturday.","Lass uns am Samstag einkaufen gehen.",{da:["einkaufen gehen","shoppen gehen"]}],
+[17,"read a book / a magazine / comics","ein Buch / eine Zeitschrift / Comics lesen","I read comics in bed.","Ich lese im Bett Comics.",{a:["read a book","read a magazine","read comics"],da:["ein buch lesen","eine zeitschrift lesen","comics lesen","lesen"]}],
+[17,"ride my bike","Fahrrad fahren","I ride my bike to school.","Ich fahre mit dem Fahrrad zur Schule.",{da:["fahrrad fahren","rad fahren","mit dem fahrrad fahren"]}],
+[17,"listen to music","Musik hören","I listen to music on my phone.","Ich höre Musik auf meinem Handy.",{t:"listen to (mit to!)"}],
+[17,"sing in a choir","in einem Chor singen","My mum sings in a choir.","Meine Mama singt in einem Chor.",{t:"Aussprache: choir [ˈkwaɪə]"}],
+[17,"do judo","Judo machen","He does judo twice a week.","Er macht zweimal in der Woche Judo."],
+[17,"do magic tricks","Zaubertricks machen","My cousin can do magic tricks.","Mein Cousin kann Zaubertricks machen.",{da:["zaubertricks machen","zaubern"]}],
+[17,"do handicrafts","basteln, Handarbeiten machen","We do handicrafts for the Christmas market.","Wir basteln für den Weihnachtsmarkt.",{da:["basteln","handarbeiten machen","handarbeit machen"]}],
 ];
 /* ---------- Antworten prüfen ---------- */
 function expandParens(s){
@@ -199,9 +405,9 @@ const lev = (a,b)=>{const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1
 function baseClean(s){
   return s.replace(/[’‘´`]/g,"'").replace(/\.\.\.|…/g," ").replace(/\s+/g," ").trim();
 }
-const CONTR = [["i'm","i am"],["what's","what is"],["it's","it is"],["that's","that is"],["he's","he is"],["she's","she is"],["we're","we are"],["they're","they are"],["there's","there is"],["you're","you are"],["let's","let us"]];
+const CONTR = [["i'm","i am"],["what's","what is"],["it's","it is"],["that's","that is"],["he's","he is"],["she's","she is"],["we're","we are"],["they're","they are"],["there's","there is"],["you're","you are"],["i'd","i would"],["let's","let us"],["i've","i have"],["you've","you have"],["we've","we have"],["they've","they have"]];
 function normEN(s){ // locker: Bedeutung
-  s = baseClean(s).toLowerCase().replace(/[.,!?;:"„“–-]/g," ");
+  s = baseClean(s).toLowerCase().replace(/[.,!?;:"„“–-]/g," ").replace(/\b(he|she|it)'s got\b/g,"$1 has got");
   CONTR.forEach(([a,b])=>{ s = s.replace(new RegExp("(^|\\s)"+a.replace("'","'")+"(?=\\s|$)","g"),"$1"+b); });
   s = s.replace(/\s+/g," ").trim().replace(/^to /,"");
   return s;
@@ -240,8 +446,9 @@ function checkENloose(w, input){
   return {ok: enAnswers(w).some(a=>normEN(a)===n)};
 }
 // Kurzformen ausschreiben, Groß-/Kleinschreibung des ersten Buchstabens bleibt erhalten
-const LONG = {"i'm":"i am","what's":"what is","it's":"it is","that's":"that is","he's":"he is","she's":"she is","we're":"we are","they're":"they are","there's":"there is","you're":"you are"};
+const LONG = {"i'm":"i am","what's":"what is","it's":"it is","that's":"that is","he's":"he is","she's":"she is","we're":"we are","they're":"they are","there's":"there is","you're":"you are","i'd":"i would","i've":"i have","you've":"you have","we've":"we have","they've":"they have"};
 function longForm(s){
+  s = s.replace(/\b(he|she|it)'s got\b/gi, "$1 has got");
   return s.replace(/\b[A-Za-z]+'[a-z]+\b/g, m => { const l = LONG[m.toLowerCase()]; if(!l) return m; return m[0]===m[0].toUpperCase() ? l[0].toUpperCase()+l.slice(1) : l; });
 }
 // Englisch streng (Schreiben): ok | almost (1 Buchstabe) | case (nur Groß/klein) | wrong
@@ -277,6 +484,7 @@ const W = RAW.map((r,i)=>Object.assign({id:i,sec:r[0],en:r[1],de:r[2],xe:r[3],xd
 const LS_KEY = APP.key;
 let DB = {st:{}, secs:SECTIONS.map((_,i)=>i+1), dir:"mix"};
 try{ const s = JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(s&&s.st) DB = Object.assign(DB,s); }catch(e){}
+{ const known = DB.nsec || Math.max(0, ...DB.secs); for(let i=known+1;i<=SECTIONS.length;i++) if(!DB.secs.includes(i)) DB.secs.push(i); DB.nsec = SECTIONS.length; }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
 const st = id => DB.st[id] || (DB.st[id] = {m:0,s:0,em:0,es:0,ems:0,ess:0});
 function rec(id, kind, ok){ // kind: "m" Bedeutung, "s" Schreiben
@@ -288,9 +496,11 @@ function rec(id, kind, ok){ // kind: "m" Bedeutung, "s" Schreiben
 const sure = (id,kind) => { const s = DB.st[id]; return !!s && s[kind]>=3 && !s["e"+kind]; };
 const errIds = kind => W.filter(w=>DB.st[w.id] && DB.st[w.id]["e"+kind]).map(w=>w.id);
 const pool = () => W.filter(w=>DB.secs.includes(w.sec));
+const probePool = () => { const p = pool(), n = p.filter(w=>!OLD.includes(w.sec)); return n.length ? n : p; };
 
 /* ---------- Auswahl: Fehler und neue Wörter kommen öfter dran ---------- */
-function weight(id, kind){ const s = DB.st[id]; if(!s) return 6; if(s["e"+kind]) return 12; return [6,12,5,3,1.5,0.7][s[kind]]; }
+function weight(id, kind){ return weight0(id,kind)*(W[id]&&OLD.includes(W[id].sec)?0.15:1); }
+function weight0(id, kind){ const s = DB.st[id]; if(!s) return 6; if(s["e"+kind]) return 12; return [6,12,5,3,1.5,0.7][s[kind]]; }
 function pickWeighted(ids, n, kind){
   const left = ids.slice(), out = [];
   while(out.length<n && left.length){
@@ -326,7 +536,7 @@ function bar(n, total, cls=""){ const p = total? Math.round(100*n/total):0; retu
 function home(){
   S = null;
   const P = pool(), nm = P.filter(w=>sure(w.id,"m")).length, ns = P.filter(w=>sure(w.id,"s")).length;
-  const em = errIds("m").length, es = errIds("s").length;
+  const em = errIds("m").length, es = errIds("s").length, ge = gErr().length;
   $app.innerHTML = `
   <header class="hero"><div class="logo">🇬🇧</div><div><h1>${esc(APP.title)}</h1><p>${APP.sub?esc(APP.sub)+" · ":""}${P.length} Vokabeln ausgewählt</p></div></header>
   <section class="panel">
@@ -334,7 +544,7 @@ function home(){
     <div class="prog"><span>Schreiben sicher</span><b>${ns}/${P.length}</b></div>${bar(ns,P.length,"b2")}
   </section>
   <section class="panel">
-    <h2>Welche Seiten?</h2>
+    <h2>Welche Abschnitte?</h2><p class="gch" style="margin:0 0 8px">Unit 1 kommt nur noch vereinzelt dran und nicht in der Probe.</p>
     <div class="chips">
       <button class="chip ${DB.secs.length===SECTIONS.length?"on":""}" onclick="setAll()">Alle</button>
       ${SECTIONS.map((s,i)=>`<button class="chip ${DB.secs.includes(i+1)?"on":""}" onclick="togSec(${i+1})">${i+1} · ${esc(s)}</button>`).join("")}
@@ -345,14 +555,15 @@ function home(){
     </div>
   </section>
   <div class="modes">
+    <button class="mode wide" onclick="gramHome()"><span class="ic">📘</span><b>Grammatik</b><small>${GRAM.length} Kapitel: Lernzettel und Übungen wie in der Probe</small></button>
     <button class="mode" onclick="start('flash')"><span class="ic">🃏</span><b>Karteikarten</b><small>Wort ansehen, umdrehen, ehrlich bewerten</small></button>
     <button class="mode" onclick="start('quiz')"><span class="ic">✅</span><b>Quiz</b><small>Die richtige Übersetzung antippen</small></button>
     <button class="mode" onclick="start('spell')"><span class="ic">✍️</span><b>Schreiben</b><small>Englische Wörter richtig schreiben</small></button>
-    <button class="mode err" onclick="errorsView()"><span class="ic">🔁</span><b>Fehler üben</b><small>${em+es? `${em} Bedeutung · ${es} Schreiben`:"Gerade keine Fehler 🎉"}</small>${em+es?`<em class="badge">${em+es}</em>`:""}</button>
-    <button class="mode" onclick="start('probe')"><span class="ic">📝</span><b>Probe</b><small>20 Fragen mit Note – wie in der Schule</small></button>
+    <button class="mode err" onclick="errorsView()"><span class="ic">🔁</span><b>Fehler üben</b><small>${em+es+ge? `${em} Bedeutung · ${es} Schreiben · ${ge} Grammatik`:"Gerade keine Fehler 🎉"}</small>${em+es+ge?`<em class="badge">${em+es+ge}</em>`:""}</button>
+    <button class="mode" onclick="probeMenu()"><span class="ic">📝</span><b>Probe</b><small>Vokabeln, Grammatik oder gemischt – mit Note</small></button>
     <button class="mode" onclick="listView()"><span class="ic">📚</span><b>Wortliste</b><small>Alle Wörter mit Beispielsätzen</small></button>
   </div>
-  <p class="foot">Nicht gewusste Wörter kommen öfter dran. Ein Fehlerwort verlässt die Fehlerliste, wenn es zweimal hintereinander richtig war.</p>`;
+  <p class="foot">Was du nicht gewusst hast, kommt öfter dran. Ein Fehler verlässt die Fehlerliste, wenn er zweimal hintereinander richtig war.</p>`;
 }
 function setAll(){ DB.secs = DB.secs.length===SECTIONS.length ? [] : SECTIONS.map((_,i)=>i+1); if(!DB.secs.length) DB.secs=[1]; save(); home(); }
 function togSec(n){ const i = DB.secs.indexOf(n); if(i>=0){ if(DB.secs.length>1) DB.secs.splice(i,1); } else DB.secs.push(n); save(); home(); }
@@ -364,7 +575,7 @@ function dirFor(type){ if(type==="spell") return "de2en"; return DB.dir==="mix" 
 function start(type, ids, label){
   let q;
   if(type==="probe"){
-    const P = shuffle(pool().map(w=>w.id)).slice(0,20);
+    const P = shuffle(probePool().map(w=>w.id)).slice(0,20);
     q = P.map((id,i)=>({id, dir: i<Math.ceil(P.length/2) ? "de2en" : "en2de"}));
     shuffle(q);
   } else {
@@ -385,10 +596,12 @@ function sessHead(){
 }
 function show(){
   if(S.i>=S.q.length) return summary();
-  const it = S.q[S.i], w = W[it.id];
+  const it = S.q[S.i];
+  if(it.g) return showG(it);
+  const w = W[it.id];
   ({flash:showFlash, quiz:showQuiz, spell:showSpell, probe:showProbe})[S.type](w, it);
 }
-function next(){ S.i++; show(); }
+function next(){ S.wait = null; S.i++; show(); }
 function answer(it, ok, extra){
   const kind = S.type==="spell" ? "s" : "m";
   rec(it.id, kind, ok);
@@ -407,7 +620,7 @@ const pill = it => it.repeat ? `<span class="rep">nochmal</span>` : "";
 function showFlash(w, it){
   $app.innerHTML = sessHead() + `<div class="card">${pill(it)}${prompt(w,it.dir)}
     <div id="back" class="hidden"><div class="sol">${it.dir==="en2de"?esc(w.de):`${esc(w.en)} ${spk(w.en)}`}</div>${example(w)}</div></div>
-    <div class="actions" id="act"><button class="btn big" onclick="flip()">Umdrehen</button></div>`;
+    <div class="dock"><div class="actions" id="act"><button class="btn big" onclick="flip()">Umdrehen</button></div></div>`;
   window.flip = () => {
     document.getElementById("back").classList.remove("hidden");
     if(it.dir==="de2en") say(w.en);
@@ -429,7 +642,7 @@ function options(w, dir){
 function showQuiz(w, it){
   const opts = options(w, it.dir);
   $app.innerHTML = sessHead() + `<div class="card">${pill(it)}${prompt(w,it.dir).replace(/<p class="hint">.*<\/p>/,'<p class="hint">Tippe die richtige Übersetzung an.</p>')}</div>
-    <div class="opts">${opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.text)}</button>`).join("")}</div><div id="fb"></div>`;
+    <div class="opts">${opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.text)}</button>`).join("")}</div><div class="dock" id="fb"></div>`;
   $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const ok = +b.dataset.id===w.id;
     $app.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(+x.dataset.id===w.id) x.classList.add("right"); });
@@ -437,8 +650,8 @@ function showQuiz(w, it){
     answer(it, ok);
     if(it.dir==="de2en" || ok) say(w.en);
     document.getElementById("fb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><b>${ok?"Richtig! 🎉":"Leider falsch."}</b> ${ok?"":`Richtig ist: <b>${esc(it.dir==="en2de"?w.de:w.en)}</b>`}${example(w)}</div>
-      <div class="actions"><button class="btn big" id="nx">Weiter</button></div>`;
-    document.getElementById("nx").onclick = next; document.getElementById("nx").focus();
+      <div class="actions"><button class="btn big" id="nx">Weiter</button></div><p class="tapnext">… oder irgendwo tippen</p>`;
+    document.getElementById("nx").onclick = next; document.getElementById("nx").focus(); S.wait = next;
   });
 }
 
@@ -458,7 +671,7 @@ function showSpell(w, it){
      ${g?`<p class="gap">${esc(g)}</p>`:""}
      <div class="tools"><button class="mini" data-say="${esc(w.en)}">🔊 Anhören</button><button class="mini" id="hb">💡 Tipp</button></div><p id="hn" class="hn"></p></div>
      ${inputBox("in","Englisch eintippen …")}
-     <div class="actions"><button class="btn big" id="ck">Prüfen</button></div><div id="fb"></div>`;
+     <div class="dock"><div class="actions"><button class="btn big" id="ck">Prüfen</button></div><div id="fb"></div></div>`;
   const inp = document.getElementById("in"); inp.focus();
   document.getElementById("hb").onclick = () => { hinted = true; const sol = spellForm(enAnswers(w)[0]);
     document.getElementById("hn").textContent = sol.split("").map((c,i)=>i===0||c===" "||c==="'"||c==="-"||c===","?c:"_").join(" ") + `  (${sol.replace(/[ '\-.,!?]/g,"").length} Buchstaben)`; };
@@ -476,10 +689,10 @@ function showSpell(w, it){
     say(w.en);
     document.getElementById("ck").parentNode.remove();
     document.getElementById("fb").innerHTML = `<div class="fb ${ok?"ok":(r.res==="wrong"?"no":"almost")}">${msg}${ok?"":`<div class="you">Du: <s>${esc(inp.value)}</s></div>`}${example(w)}</div>
-      ${ok?`<div class="actions"><button class="btn big" id="nx">Weiter</button></div>`
+      ${ok?`<div class="actions"><button class="btn big" id="nx">Weiter</button></div><p class="tapnext">… oder irgendwo tippen</p>`
           :`<p class="hint">Schreib es einmal richtig ab:</p>${inputBox("cp","richtig abschreiben …")}<div class="actions"><button class="btn big" id="nx" disabled>Weiter</button></div><p class="skip"><a href="#" id="sk">überspringen</a></p>`}`;
     const nx = document.getElementById("nx"); nx.onclick = next;
-    if(ok){ nx.focus(); return; }
+    if(ok){ nx.focus(); S.wait = next; return; }
     const cp = document.getElementById("cp"); cp.focus();
     cp.oninput = () => { const good = checkSpell(w, cp.value).res==="ok"; nx.disabled = !good; cp.classList.toggle("right", good); };
     cp.onkeydown = e => { if(e.key==="Enter"){ e.preventDefault(); if(!nx.disabled) next(); } };
@@ -493,7 +706,7 @@ function showSpell(w, it){
 function showProbe(w, it){
   $app.innerHTML = sessHead() + `<div class="card">${it.dir==="en2de" ? `<div class="word en">${esc(w.en)}</div><p class="hint">Schreib auf Deutsch:</p>` : `<div class="word">${esc(w.de)}</div>${forms(w)}<p class="hint">Schreib auf Englisch:</p>`}</div>
     ${inputBox("in", it.dir==="en2de"?"Deutsch eintippen …":"Englisch eintippen …")}
-    <div class="actions"><button class="btn big" id="ck">Weiter</button></div><p class="skip">Keine Rückmeldung während der Probe – die Auswertung kommt am Ende.</p>`;
+    <div class="dock"><div class="actions"><button class="btn big" id="ck">Weiter</button></div><p class="skip">Keine Rückmeldung während der Probe – die Auswertung kommt am Ende.</p></div>`;
   const inp = document.getElementById("in"); inp.focus();
   const go = () => {
     const v = inp.value; let pts = 0, note = "";
@@ -511,12 +724,26 @@ function summary(){
   const first = {}; S.res.forEach(r=>{ if(!(r.id in first)) first[r.id] = r; });
   const R = Object.values(first), n = R.length;
   if(S.type==="probe"){
-    const pts = S.res.reduce((a,r)=>a+r.pts,0), p = pts/n, g = grade(p);
-    const wrong = S.res.filter(r=>r.pts<1).map(r=>r.id);
-    $app.innerHTML = header("Probe – Ergebnis") + `<div class="card center"><div class="note n${g}">${g}</div><p><b>${String(pts).replace(".",",")} von ${n} Punkten</b> (${Math.round(p*100)} %)</p><p class="hint">ungefähre Note · halbe Punkte bei Groß-/Kleinschreibung, einem falschen Buchstaben oder fehlenden Verbformen</p></div>
-      <div class="res">${S.res.map(r=>{ const w = W[r.id], sol = r.dir==="en2de"?w.de:w.en, q = r.dir==="en2de"?w.en:w.de;
-        return `<div class="row ${r.pts===1?"ok":r.pts?"half":"no"}"><div><small>${esc(q)}</small><div>${r.pts===1?"✔":r.pts?"½":"✘"} ${esc(r.given||"–")}${r.note==="typo"?' <small>(kleiner Tippfehler)</small>':""}</div>${r.pts<1?`<div class="sl">richtig: <b>${esc(sol)}</b></div>`:""}</div></div>`; }).join("")}</div>
-      <div class="actions col">${wrong.length?`<button class="btn big" onclick="start('spell',[${wrong}],'Probe-Fehler schreiben')">Fehler jetzt üben (${wrong.length})</button>`:""}<button class="btn" onclick="start('probe')">Neue Probe</button><button class="btn ghost" onclick="home()">Startseite</button></div>`;
+    const n2 = S.res.length, pts = S.res.reduce((a,r)=>a+r.pts,0), p = n2 ? pts/n2 : 0, g = grade(p);
+    const wrongV = S.res.filter(r=>!r.g && r.pts<1).map(r=>r.id), wrongG = S.res.filter(r=>r.g && r.pts<1).map(r=>r.g);
+    const again = S.pk ? `startProbe('${S.pk}')` : "start('probe')";
+    const row = r => { let q, sol;
+      if(r.g){ const t = GI[r.g]; q = t.ins + " " + (t.t==="o" ? "" : t.q); sol = t.t==="f" ? t.a.join(" · ") : gsol(t); }
+      else { const w = W[r.id]; sol = r.dir==="en2de"?w.de:w.en; q = r.dir==="en2de"?w.en:w.de; }
+      return `<div class="row ${r.pts===1?"ok":r.pts?"half":"no"}"><div><small>${esc(q)}</small><div>${r.pts===1?"✔":r.pts?"½":"✘"} ${esc(r.given||"–")}${r.note==="typo"?' <small>(kleiner Tippfehler)</small>':""}</div>${r.pts<1?`<div class="sl">richtig: <b>${esc(sol)}</b></div>`:""}</div></div>`; };
+    $app.innerHTML = header("Probe – Ergebnis") + `<div class="card center"><div class="note n${g}">${g}</div><p><b>${String(pts).replace(".",",")} von ${n2} Punkten</b> (${Math.round(p*100)} %)</p><p class="hint">ungefähre Note · halbe Punkte bei Groß-/Kleinschreibung, einem falschen Buchstaben oder fehlenden Verbformen</p></div>
+      <div class="res">${S.res.map(row).join("")}</div>
+      <div class="actions col">${wrongV.length?`<button class="btn big" onclick="start('spell',[${wrongV}],'Probe-Fehler schreiben')">Vokabel-Fehler üben (${wrongV.length})</button>`:""}${wrongG.length?`<button class="btn big" onclick="startG({ids:[${wrongG}],label:'Probe-Fehler Grammatik'})">Grammatik-Fehler üben (${wrongG.length})</button>`:""}<button class="btn" onclick="${again}">Neue Probe</button><button class="btn ghost" onclick="home()">Startseite</button></div>`;
+    return;
+  }
+  if(S.type==="gram"){
+    const firstG = {}; S.res.forEach(r=>{ if(!(r.g in firstG)) firstG[r.g] = r; });
+    const RG = Object.values(firstG), okG = RG.filter(r=>r.ok).length, wrongG = RG.filter(r=>!r.ok).map(r=>r.g), pG = RG.length ? okG/RG.length : 0;
+    const faceG = pG===1?"🏆":pG>=.8?"🌟":pG>=.5?"💪":"🌱";
+    $app.innerHTML = `<header class="top"><button class="back" onclick="gramHome()">‹</button><h1>Runde geschafft!</h1></header><div class="card center"><div class="big-emoji">${faceG}</div><p><b>${okG} von ${RG.length}</b> beim ersten Versuch richtig</p>${bar(okG,RG.length)}</div>
+      ${wrongG.length?`<h2 class="sub">Das übst du nochmal:</h2><div class="res">${wrongG.map(id=>{ const t=GI[id]; return `<div class="row no"><div><small>${esc(GRAM[t.ch-1].title)}</small><div>${esc(gtext(t))}</div><div class="sl">richtig: <b>${esc(t.t==="f"?t.a.join(" · "):gsol(t))}</b></div></div></div>`; }).join("")}</div>`:`<p class="center">Alles richtig – super! 🎉</p>`}
+      <div class="actions col">${wrongG.length?`<button class="btn big" onclick="startG({ids:[${wrongG}],label:'Nur die Fehler'})">Nur die Fehler nochmal (${wrongG.length})</button>`:""}
+      <button class="btn" onclick='startG(${JSON.stringify(S.opt.ids?{}:S.opt)})'>Neue Runde</button><button class="btn ghost" onclick="gramHome()">Zur Grammatik</button></div>`;
     return;
   }
   const ok = R.filter(r=>r.ok).length, wrong = R.filter(r=>!r.ok).map(r=>r.id), p = n? ok/n : 0;
@@ -529,13 +756,15 @@ function summary(){
 
 /* ---------- Fehler üben ---------- */
 function errorsView(){
-  const em = errIds("m"), es = errIds("s");
+  const em = errIds("m"), es = errIds("s"), ge = gErr();
   const rows = ids => ids.map(id=>{ const w=W[id]; return `<div class="row no"><div><b>${esc(w.en)}</b> ${spk(w.en)}<div class="sl">${esc(w.de)}</div></div></div>`; }).join("");
   $app.innerHTML = header("Fehler üben") + `<p class="intro">Hier sammeln sich alle Wörter, die du nicht gewusst hast – egal von welcher Seite. Ein Wort verschwindet, wenn du es <b>zweimal hintereinander</b> richtig hast.</p>
    <section class="panel"><h2>Bedeutung nicht gewusst (${em.length})</h2>
      ${em.length?`<div class="actions"><button class="btn" onclick="start('flash',[${em}],'Fehler · Karteikarten')">🃏 Karteikarten</button><button class="btn" onclick="start('quiz',[${em}],'Fehler · Quiz')">✅ Quiz</button></div><div class="res">${rows(em)}</div>`:`<p class="hint">Keine – super! 🎉</p>`}</section>
    <section class="panel"><h2>Falsch geschrieben (${es.length})</h2>
-     ${es.length?`<div class="actions"><button class="btn" onclick="start('spell',[${es}],'Fehler · Schreiben')">✍️ Schreiben üben</button></div><div class="res">${rows(es)}</div>`:`<p class="hint">Keine – super! 🎉</p>`}</section>`;
+     ${es.length?`<div class="actions"><button class="btn" onclick="start('spell',[${es}],'Fehler · Schreiben')">✍️ Schreiben üben</button></div><div class="res">${rows(es)}</div>`:`<p class="hint">Keine – super! 🎉</p>`}</section>
+   <section class="panel"><h2>Grammatik (${ge.length})</h2>
+     ${ge.length?`<div class="actions"><button class="btn" onclick="startG({ids:[${ge}],label:'Fehler · Grammatik'})">📘 Grammatik üben</button></div><div class="res">${ge.map(id=>{ const t=GI[id]; return `<div class="row no"><div><small>${esc(GRAM[t.ch-1].title)}</small><div>${esc(gtext(t))}</div><div class="sl">richtig: <b>${esc(t.t==="f"?t.a.join(" · "):gsol(t))}</b></div></div></div>`; }).join("")}</div>`:`<p class="hint">Keine – super! 🎉</p>`}</section>`;
 }
 
 /* ---------- Wortliste ---------- */
@@ -551,6 +780,260 @@ function listView(q=""){
   const qi = document.getElementById("q"); qi.oninput = () => { const v = qi.value, pos = qi.selectionStart; listView(v); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos,pos); };
 }
 function resetAll(){ if(confirm("Wirklich den ganzen Lernstand löschen? Alle Fehlerlisten und Fortschritte gehen verloren.")){ DB.st = {}; save(); home(); } }
+
+/* ---------- Grammatik: Inhalte (Kapitel in Heft-Reihenfolge) ---------- */
+const gC = (q,o,ex,ins) => ({t:"c", q, o, ex, ins: ins||"Wähle die richtige Lösung."});
+const gF = (q,a,ex,ins) => ({t:"f", q, a, ex, ins: ins||"Setze ein."});
+const gO = (w,p,ex,ins) => ({t:"o", w, p, ex, ins: ins||"Bau den Satz: Tippe die Wörter in der richtigen Reihenfolge an."});
+const sx = (en,de) => `<div class="sx"><span>${en}</span>${spk(en.replace(/<[^>]+>/g,""))}<span class="xd">${de}</span></div>`;
+const plus = h => `<div class="plus">💡 <b>Ergänzung:</b> ${h}</div>`;
+const merk = h => `<div class="merk">📌 <b>Merke:</b> ${h}</div>`;
+const fix = h => `<div class="fix">✏️ <b>Achtung, im Heft steht es anders:</b> ${h}</div>`;
+const GRAM = [
+{title:"much, many, a lot of, lots of (G5)", sheet:`
+<p>Mit <b>Mengenangaben</b> sagst du, wie viel oder wie viele es von etwas gibt.</p>
+<table><tr><th>Wort</th><th>Deutsch</th><th>Wann?</th></tr>
+<tr><td><b>a lot of</b> / <b>lots of</b></td><td>viel, viele</td><td>meist in <b>positiven Aussagesätzen</b></td></tr>
+<tr><td><b>much</b></td><td>viel</td><td>in <b>Fragen</b> und <b>verneinten Sätzen</b> – bei Dingen, die man <b>nicht zählen</b> kann (Einzahl)</td></tr>
+<tr><td><b>many</b></td><td>viele</td><td>in <b>Fragen</b> und <b>verneinten Sätzen</b> – bei Dingen, die man <b>zählen</b> kann (Mehrzahl)</td></tr></table>
+${merk("<b>lots of</b> ist etwas umgangssprachlicher als <b>a lot of</b>. In positiven Sätzen kannst du beide nehmen.")}
+<h3>Zählbar oder nicht zählbar?</h3>
+<p><b>Nicht zählbar</b> (→ much): milk, water, money, time, fun, cheese, ice cream, food, luck<br><b>Zählbar</b> (→ many): friends, books, apples, magazines, tourists, shoes</p>
+${plus("Frag dich: Kann ich „eins, zwei, drei …“ davor sagen? <i>three books</i> ✔ → many · <i>three money</i> ✘ → much.")}
+${plus("<b>How much is it?</b> fragt nach dem Preis: Wie viel kostet es?")}
+${sx("I've got lots of comics.","Ich habe viele Comics.")}${sx("There are a lot of tourists in London.","In London gibt es viele Touristen.")}${sx("We haven't got much time.","Wir haben nicht viel Zeit.")}${sx("How many sisters have you got?","Wie viele Schwestern hast du?")}${sx("How much milk do we need?","Wie viel Milch brauchen wir?")}`,
+tasks:[
+ gC("How ___ money have you got?",["much","many"],"money kann man nicht zählen → much."),
+ gC("How ___ brothers have you got?",["many","much"],"brothers kann man zählen → many."),
+ gC("There isn't ___ milk in the fridge.",["much","many"],"Verneinter Satz, milk ist nicht zählbar → much."),
+ gC("I haven't got ___ friends in this town.",["many","much"],"Verneinter Satz, friends sind zählbar → many."),
+ gC("We've got ___ apples in the garden.",["a lot of","much","many"],"Positiver Aussagesatz → a lot of / lots of."),
+ gC("She has got ___ fun at the party.",["lots of","many","much"],"Positiver Aussagesatz → lots of / a lot of."),
+ gC("How ___ water do you drink every day?",["much","many"],"water ist nicht zählbar → much."),
+ gC("How ___ tourists visit London every year?",["many","much"],"tourists sind zählbar → many."),
+ gC("I didn't have ___ luck in the game.",["much","many"],"luck (Glück) ist nicht zählbar → much."),
+ gC("Welcher Satz ist richtig?",["How many shoes have you got?","How much shoes have you got?","How many shoe have you got?"],"shoes sind zählbar (Mehrzahl) → How many shoes …"),
+ gC("Welcher Satz ist richtig?",["We haven't got much time.","We haven't got many time.","We haven't got a time."],"time ist nicht zählbar → much."),
+ gC("„much“ oder „many“? – ___ magazines",["many","much"],"magazines kann man zählen → many."),
+ gC("„much“ oder „many“? – ___ cheese",["much","many"],"cheese kann man nicht zählen → much."),
+ gF("How ___ cats have you got?",["many"],"cats sind zählbar → many.","Setze much oder many ein."),
+ gF("How ___ ice cream do you want?",["much"],"ice cream ist nicht zählbar → much.","Setze much oder many ein."),
+ gF("There aren't ___ people in the park.",["many"],"people (Leute) sind zählbar → many.","Setze much oder many ein."),
+ gF("My dad hasn't got ___ money.",["much"],"money → much.","Setze much oder many ein."),
+ gF("I've got ___ books at home.",["a lot of","lots of"],"Positiver Aussagesatz → a lot of oder lots of.","Setze a lot of oder lots of ein."),
+ gF("There's ___ sugar in this cake.",["a lot of","lots of"],"Positiver Aussagesatz → a lot of oder lots of.","Setze a lot of oder lots of ein."),
+ gF("Wie viel Geld hast du?",["How much money have you got","How much money do you have"],"Geld ist nicht zählbar → How much money …","Übersetze ins Englische."),
+ gF("Wie viele Freunde hast du?",["How many friends have you got","How many friends do you have"],"Freunde sind zählbar → How many friends …","Übersetze ins Englische."),
+ gF("Ich habe viele Bücher.",["I have got a lot of books","I've got a lot of books","I have got lots of books","I've got lots of books","I have a lot of books","I have lots of books"],"Positiver Satz → a lot of / lots of.","Übersetze ins Englische."),
+ gO(["How","many","sisters","have","you","got"],"?","Frage nach zählbaren Dingen: How many + Mehrzahl."),
+ gO(["We","haven't","got","much","time"],".","Verneint + nicht zählbar → much."),
+]},
+{title:"some und any (G6)", sheet:`
+<p><b>some</b> und <b>any</b> stehen vor Nomen, wenn man nicht genau sagt, wie viel. Oft übersetzt man sie gar nicht oder mit „etwas“, „ein paar“, „einige“, „kein“.</p>
+<table><tr><th>Satzart</th><th>Wort</th><th>Beispiel</th></tr>
+<tr><td><b>positiver Aussagesatz</b></td><td><b>some</b></td><td>I need some apples.</td></tr>
+<tr><td><b>verneinter Satz</b></td><td><b>any</b></td><td>I haven't got any money.</td></tr>
+<tr><td><b>Frage</b> (meistens)</td><td><b>any</b></td><td>Have you got any pets?</td></tr></table>
+${plus("Bei <b>Angeboten und Bitten</b> nimmt man auch in Fragen <b>some</b>: Would you like some juice? · Can I have some water, please?")}
+<h3>Zusammensetzungen (compounds)</h3>
+<p>Für Wörter mit some- und any- gelten <b>dieselben Regeln</b>:</p>
+<table><tr><th>some-</th><th>any-</th><th>Deutsch</th></tr>
+<tr><td>something</td><td>anything</td><td>etwas – nichts</td></tr>
+<tr><td>somewhere</td><td>anywhere</td><td>irgendwo – nirgendwo / nirgends</td></tr>
+<tr><td>somebody</td><td>anybody</td><td>jemand – niemand</td></tr>
+<tr><td>someone</td><td>anyone</td><td>jemand – niemand</td></tr></table>
+${merk("In verneinten Sätzen heißt any- oft „kein / nichts / niemand / nirgends“: I can't see anybody. = Ich sehe niemanden.")}
+${sx("Let's buy some bread.","Lass uns (etwas) Brot kaufen.")}${sx("We haven't got any socks.","Wir haben keine Socken.")}${sx("Is there anybody at home?","Ist jemand zu Hause?")}${sx("I want something cold to drink.","Ich möchte etwas Kaltes trinken.")}${sx("My phone must be somewhere!","Mein Handy muss irgendwo sein!")}`,
+tasks:[
+ gC("I'd like to buy ___ new shoes.",["some","any"],"Positiver Aussagesatz → some."),
+ gC("We haven't got ___ bread.",["any","some"],"Verneinter Satz → any."),
+ gC("Have you got ___ brothers or sisters?",["any","some"],"Frage → any."),
+ gC("There are ___ apples on the table.",["some","any"],"Positiver Aussagesatz → some."),
+ gC("Is there ___ milk in the fridge?",["any","some"],"Frage → any."),
+ gC("Would you like ___ cake?",["some","any"],"Angebot → auch in der Frage some."),
+ gC("Can I have ___ water, please?",["some","any"],"Bitte → auch in der Frage some."),
+ gC("I didn't buy ___ T-shirts.",["any","some"],"Verneinter Satz → any."),
+ gC("I can't find my keys ___!",["anywhere","somewhere"],"Verneinter Satz → anywhere (nirgends)."),
+ gC("My book must be ___ in my room.",["somewhere","anywhere"],"Positiver Aussagesatz → somewhere (irgendwo)."),
+ gC("Does ___ want to play football?",["anybody","somebody"],"Frage → anybody (jemand)."),
+ gC("___ is knocking at the door.",["Somebody","Anybody"],"Positiver Aussagesatz → somebody (jemand)."),
+ gC("I'm hungry. I need ___ to eat.",["something","anything"],"Positiver Aussagesatz → something (etwas)."),
+ gC("Sorry, I haven't got ___ for you.",["anything","something"],"Verneinter Satz → anything (nichts)."),
+ gC("„anything“ heißt im verneinten Satz …",["nichts","etwas","jemand"],"I haven't got anything. = Ich habe nichts."),
+ gF("Let's buy ___ chocolate.",["some"],"Positiver Aussagesatz → some.","Setze some oder any ein."),
+ gF("Are there ___ good shops here?",["any"],"Frage → any.","Setze some oder any ein."),
+ gF("There aren't ___ tickets left.",["any"],"Verneinter Satz → any.","Setze some oder any ein."),
+ gF("I've got ___ new comics.",["some"],"Positiver Aussagesatz → some.","Setze some oder any ein."),
+ gF("Is there ___ at home? I can't hear anything.",["anybody","anyone"],"Frage → anybody / anyone.","Setze ein Wort mit any- ein."),
+ gF("Let's do ___ exciting at the weekend!",["something"],"Positiver Satz → something.","Setze ein Wort mit some- oder any- ein."),
+ gF("We can't go ___ today. It's raining.",["anywhere"],"Verneinter Satz → anywhere.","Setze ein Wort mit some- oder any- ein."),
+ gF("Ich brauche etwas Neues für den Winter.",["I need something new for the winter"],"etwas → something (positiver Satz).","Übersetze ins Englische."),
+ gF("Wir haben keine Milch.",["We haven't got any milk","We have not got any milk","We don't have any milk"],"kein im verneinten Satz → not … any.","Übersetze ins Englische."),
+ gF("Hat jemand einen Stift?",["Has anybody got a pen","Has anyone got a pen","Does anybody have a pen","Does anyone have a pen"],"Frage → anybody / anyone.","Übersetze ins Englische."),
+ gO(["I","didn't","buy","any","clothes"],".","Verneinter Satz → any."),
+ gO(["Would","you","like","some","tea"],"?","Angebot → some."),
+]}
+];
+
+const GT = []; GRAM.forEach((c,ci)=>c.tasks.forEach((t,ti)=>{ t.id = (ci+1)*100+ti+1; t.ch = ci+1; GT.push(t); }));
+const GI = {}; GT.forEach(t=>GI[t.id]=t);
+if(!DB.g) DB.g = {};
+const gsol = t => t.t==="c" ? t.o[0] : t.t==="f" ? t.a[0] : t.w.join(" ")+t.p;
+const gtext = t => t.t==="o" ? "Satz bauen ("+t.w.length+" Wörter)" : t.q;
+const gnorm = s => String(s).replace(/[’‘´`]/g,"'").replace(/[.!?,;:"„“]/g," ").replace(/\s+/g," ").trim().toLowerCase();
+function gcheck(t, v){ // ok | case | wrong
+  const n = gnorm(v); if(!n) return "wrong";
+  const hit = t.a.find(a=>gnorm(a)===n);
+  if(!hit) return "wrong";
+  const toks = String(v).replace(/[’‘´`]/g,"'").split(/[^A-Za-z']+/);
+  if(/(^|\s)I('m)?(\s|$)/.test(hit.replace(/[.!?,]/g," ")) && toks.some(x=>x==="i"||x==="i'm")) return "case";
+  return "ok";
+}
+function grec(id, ok){
+  const s = DB.g[id] || (DB.g[id] = {b:0,e:0,es:0});
+  if(ok){ s.b = s.b===0 ? 2 : Math.min(5, s.b+1); if(s.e){ s.es++; if(s.es>=2){ s.e=0; s.es=0; } } }
+  else { s.b = 1; s.e = 1; s.es = 0; }
+  save();
+}
+const gweight = id => { const s = DB.g[id]; if(!s) return 6; if(s.e) return 12; return [6,12,5,3,1.5,0.7][s.b]; };
+const gErr = () => GT.filter(t=>DB.g[t.id] && DB.g[t.id].e).map(t=>t.id);
+const gSure = t => { const s = DB.g[t.id]; return !!s && s.b>=3 && !s.e; };
+// gewichtet (Fehler öfter), aber kein Kapitel gehäuft
+function gpick(ids, n){
+  const cap = Math.ceil(n / new Set(ids.map(id=>GI[id].ch)).size) + 1, left = ids.slice(), out = [], per = {};
+  while(out.length<n && left.length){
+    const cand = left.filter(id=>(per[GI[id].ch]||0) < cap); if(!cand.length) break;
+    const tot = cand.reduce((a,id)=>a+gweight(id),0); let r = Math.random()*tot, k = 0;
+    for(;k<cand.length;k++){ r -= gweight(cand[k]); if(r<=0) break; }
+    const id = cand[Math.min(k,cand.length-1)]; out.push(id); left.splice(left.indexOf(id),1); per[GI[id].ch] = (per[GI[id].ch]||0)+1;
+  }
+  return shuffle(out);
+}
+// gleichmäßig über alle Kapitel (für die Probe)
+function gSpread(n){
+  const byCh = GRAM.map((_,ci)=>shuffle(GT.filter(t=>t.ch===ci+1).map(t=>t.id))), order = shuffle(GRAM.map((_,i)=>i)), out = [];
+  for(let k=0; out.length<n && k<1000; k++){ const id = byCh[order[k%order.length]].pop(); if(id) out.push(id); }
+  return shuffle(out);
+}
+function startG(opt){
+  let ids;
+  if(opt.ids) ids = shuffle(opt.ids.slice()).slice(0,20);
+  else if(opt.ch) ids = gpick(GT.filter(t=>t.ch===opt.ch).map(t=>t.id), 12);
+  else ids = gpick(GT.map(t=>t.id), 15);
+  if(!ids.length){ gramHome(); return; }
+  S = {type:"gram", opt, q: ids.map(id=>({g:id})), i:0, res:[], again:{}, streak:0,
+       label: opt.label || (opt.ch ? "Grammatik · "+GRAM[opt.ch-1].title : "Grammatik · alle Kapitel gemischt")};
+  show();
+}
+function gAnswer(it, ok, given){
+  grec(it.g, ok); S.res.push({g:it.g, ok, given}); S.streak = ok ? S.streak+1 : 0;
+  const k = "g"+it.g;
+  if(!ok && (S.again[k]||0) < 2){ S.again[k] = (S.again[k]||0)+1; S.q.splice(Math.min(S.i+4, S.q.length), 0, {g:it.g, repeat:true}); }
+}
+function gFull(t, ans){ return t.t==="f" && t.q.includes("___") ? esc(t.q).replace("___", `<b>${esc(ans)}</b>`) : `<b>${esc(ans)}</b>`; }
+function showG(it){
+  const t = GI[it.g], probe = S.type==="probe";
+  let body = "";
+  if(t.t==="c") body = `<div class="opts">${shuffle(t.o.slice()).map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+  else if(t.t==="f") body = inputBox("gin","Antwort eintippen …");
+  else body = `<div class="oline" id="oline"></div><div class="chips2" id="opool"></div>`;
+  const q = t.t==="o" ? `<div class="gq small">Am Ende steht: <b>${t.p}</b></div>` : `<div class="gq">${esc(t.q).replace(/___/g,'<span class="gap2">____</span>')}</div>`;
+  const needBtn = t.t!=="c" || probe;
+  $app.innerHTML = sessHead() + `<div class="card">${pill(it)}<p class="hint">${esc(t.ins)}</p>${q}${probe?`<p class="gch">Grammatik · ${esc(GRAM[t.ch-1].title)}</p>`:""}</div>${body}
+    <div class="dock" id="gdock">${needBtn?`<div class="actions"><button class="btn big" id="gck" ${t.t!=="f"?"disabled":""}>${probe?"Weiter":"Prüfen"}</button></div>`:""}${probe?`<p class="skip">Keine Rückmeldung während der Probe – die Auswertung kommt am Ende.</p>`:""}</div>`;
+  const dock = document.getElementById("gdock"), ck = document.getElementById("gck");
+  let given = () => "";
+  const finish = (res, g) => {
+    if(probe){
+      const pts = res==="ok" ? 1 : res==="case" ? .5 : 0;
+      grec(t.id, pts===1); S.res.push({g:t.id, pts, ok:pts===1, given:g, note:res}); next(); return;
+    }
+    const ok = res==="ok"; gAnswer(it, ok, g);
+    const sol = gsol(t), others = t.t==="f" ? t.a.filter(a=>gnorm(a)!==gnorm(g)) : [];
+    const head = ok ? "Richtig! 🎉" : res==="case" ? "Fast! <b>I</b> schreibt man immer groß." : "Leider falsch.";
+    dock.innerHTML = `<div class="fb ${ok?"ok":res==="case"?"almost":"no"}"><b>${head}</b>
+      ${ok ? (others.length?`<div class="you">Auch richtig: ${others.map(esc).join(" · ")}</div>`:"") : `<div>Richtig: ${gFull(t, sol)}</div>${g?`<div class="you">Du: <s>${esc(g)}</s></div>`:""}`}
+      ${t.ex?`<div class="tip">💡 ${esc(t.ex)}</div>`:""}</div>
+      <div class="actions"><button class="btn big" id="nx">Weiter</button></div><p class="tapnext">… oder irgendwo tippen</p>`;
+    document.getElementById("nx").onclick = next; S.wait = next;
+  };
+  if(t.t==="c"){
+    let sel = null;
+    $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(probe){ $app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel = b.dataset.v; ck.disabled = false; return; }
+      const ok = b.dataset.v===t.o[0];
+      $app.querySelectorAll(".opt").forEach(x=>{ x.disabled = true; if(x.dataset.v===t.o[0]) x.classList.add("right"); });
+      if(!ok) b.classList.add("wrong");
+      finish(ok?"ok":"wrong", b.dataset.v);
+    });
+    if(probe) ck.onclick = () => finish(sel===t.o[0]?"ok":"wrong", sel);
+  } else if(t.t==="f"){
+    const inp = document.getElementById("gin"); inp.focus();
+    const go = () => { if(!inp.value.trim() && !probe) return; const r = gcheck(t, inp.value);
+      if(!probe){ inp.disabled = true; inp.classList.add(r==="ok"?"right":"wrong"); }
+      finish(r, inp.value); };
+    ck.onclick = go; inp.onkeydown = e => { if(e.key==="Enter"){ e.preventDefault(); go(); } };
+  } else {
+    const bag = shuffle(t.w.map((x,i)=>({x,i})));
+    if(bag.length>1 && bag.every((p,k)=>p.i===k)) bag.reverse();
+    const line = [], oline = document.getElementById("oline"), opool = document.getElementById("opool");
+    const render = () => {
+      oline.innerHTML = line.map((p,k)=>`<button class="chip on" data-k="${k}">${esc(p.x)}</button>`).join("") + `<span class="punct">${esc(t.p)}</span>`;
+      opool.innerHTML = bag.map((p,k)=>line.includes(p) ? `<button class="chip used" disabled>${esc(p.x)}</button>` : `<button class="chip" data-p="${k}">${esc(p.x)}</button>`).join("");
+      ck.disabled = line.length !== bag.length;
+    };
+    oline.onclick = e => { const b = e.target.closest("[data-k]"); if(!b || ck.dataset.done) return; line.splice(+b.dataset.k,1); render(); };
+    opool.onclick = e => { const b = e.target.closest("[data-p]"); if(!b || ck.dataset.done) return; line.push(bag[+b.dataset.p]); render(); };
+    render();
+    ck.onclick = () => { ck.dataset.done = 1; const g = line.map(p=>p.x).join(" ");
+      finish(g===t.w.join(" ") ? "ok" : "wrong", g+t.p); };
+  }
+}
+
+/* Grammatik-Startseite und Lernzettel */
+function gramHome(){
+  S = null;
+  const ge = gErr().length;
+  $app.innerHTML = header("Grammatik") + `<div class="actions col"><button class="btn big" onclick="startG({})">🔀 Alle Kapitel gemischt üben</button>${ge?`<button class="btn" onclick="startG({ids:gErr(),label:'Fehler · Grammatik'})">🔁 Grammatik-Fehler üben (${ge})</button>`:""}</div>
+    <div class="glist">${GRAM.map((c,i)=>{ const ts = GT.filter(t=>t.ch===i+1), n = ts.filter(gSure).length;
+      return `<div class="gitem"><div class="gtop"><b>${i+1} · ${esc(c.title)}</b><span>${n}/${ts.length} sicher</span></div>${bar(n,ts.length,"b2")}
+        <div class="actions"><button class="btn" onclick="sheet(${i+1})">📖 Lernzettel</button><button class="btn big" onclick="startG({ch:${i+1}})">✏️ Üben</button></div></div>`; }).join("")}</div>
+    <p class="foot">Was du falsch hattest, kommt öfter dran. 💡 = Ergänzung zu deinem Heft · ✏️ = im Heft steht es anders.</p>`;
+}
+function sheet(ch){
+  const c = GRAM[ch-1];
+  $app.innerHTML = `<header class="top"><button class="back" onclick="gramHome()">‹</button><h1>${ch} · ${esc(c.title)}</h1></header>
+    <div class="sheet">${c.sheet}</div>
+    <div class="dock"><div class="actions"><button class="btn big" onclick="startG({ch:${ch}})">✏️ Jetzt üben</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+/* Probe-Auswahl */
+function probeMenu(){
+  S = null;
+  $app.innerHTML = header("Probe") + `<p class="intro">Wie in der Schule: keine Rückmeldung während der Probe, am Ende Punkte und ungefähre Note.</p>
+    <div class="modes one">
+      <button class="mode" onclick="start('probe')"><span class="ic">🔤</span><b>Vokabel-Probe</b><small>20 Wörter aus Unit 2 (gewählte Abschnitte)</small></button>
+      <button class="mode" onclick="startProbe('g')"><span class="ic">📘</span><b>Grammatik-Probe</b><small>15 Aufgaben aus allen ${GRAM.length} Kapiteln</small></button>
+      <button class="mode" onclick="startProbe('mix')"><span class="ic">📝</span><b>Gemischte Probe</b><small>Teil A: 12 Vokabeln · Teil B: 10 Grammatik-Aufgaben</small></button>
+    </div>`;
+}
+function startProbe(kind){
+  let q = [];
+  if(kind==="mix") q = shuffle(shuffle(probePool().map(w=>w.id)).slice(0,12).map((id,i)=>({id, dir: i<6 ? "de2en" : "en2de"})));
+  q = q.concat(gSpread(kind==="mix" ? 10 : 15).map(id=>({g:id})));
+  S = {type:"probe", pk:kind, q, i:0, res:[], again:{}, streak:0, label: kind==="mix" ? "Gemischte Probe" : "Grammatik-Probe"};
+  show();
+}
+
+/* Zur Antwort weiter: irgendwo tippen (nicht auf Knöpfe/Eingaben) */
+document.addEventListener("click", e => {
+  if(S && S.wait && !e.target.closest("input,button,a,summary")){ const f = S.wait; S.wait = null; f(); }
+});
+/* Platz für die feste Leiste unten */
+const fitDock = () => { const d = $app.querySelector(".dock"); $app.style.paddingBottom = d && d.offsetHeight ? (d.offsetHeight + 24) + "px" : ""; };
+new MutationObserver(() => requestAnimationFrame(fitDock)).observe($app, {childList:true, subtree:true});
+window.addEventListener("resize", fitDock);
 
 home();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});

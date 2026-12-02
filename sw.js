@@ -1,7 +1,7 @@
 /* Service Worker – macht den Englisch-Trainer offline-fähig.
    Beim ersten Öffnen (mit Internet) werden alle Dateien gespeichert,
    danach läuft die App ohne Netz. */
-const CACHE = 'englisch-unit1-v1';
+const CACHE = 'englisch-unit1-london-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
